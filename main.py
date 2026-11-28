@@ -439,7 +439,7 @@ def main():
     if not front_file and not profile_file:
         st.info("Загрузите фотографию анфас или профиль.")
         return
-    
+
 
     try:
         detector = init_detector()
@@ -468,22 +468,25 @@ def main():
                 detector
             )
 
+            """
             valid, error = validate_face(front_points)
 
             if not valid:
                 st.error(f"Ошибка фотографии анфаса: {error}")
                 return
+            """
 
             front_results = analyze_front(front_points)
 
         # ПРОФИЛЬ
         if profile_file:
-
+            """
             valid, error = validate_image_file(profile_file)
 
             if not valid:
                 st.error(f"Ошибка фотографии профиля: {error}")
                 return
+            """
 
             profile_rgb, profile_points = process_image(
                 profile_file,
